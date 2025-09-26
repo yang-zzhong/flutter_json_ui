@@ -1,0 +1,183 @@
+{
+  "type": "box",
+  "display": "column",
+  "margin": "20px",
+  "padding": "16px",
+  "child_margin": "10px 0px",
+  "children": [
+    {
+      "type": "input",
+      "label": "数字 a",
+      "input_type": "number",
+      "name": "a",
+      "value": "0",
+      "placeholder": "请输入数字"
+    },
+    {
+      "type": "text",
+      "text": "数字 a 的值为 0",
+      "condition": [
+        {
+          "field": "a",
+          "operator": "=",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "数字 a 不为 0",
+      "condition": [
+        {
+          "field": "a",
+          "operator": "!=",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "type": "input",
+      "label": "用户名",
+      "name": "username",
+      "placeholder": "请输入用户名",
+      "required": true
+    },
+    {
+      "type": "input",
+      "label": "个人简介",
+      "max_lines": 5,
+      "min_lines": 2,
+      "input_type": "multiline",
+      "name": "bio",
+      "placeholder": "介绍一下自己",
+      "required": true,
+      "min_length": 5
+    },
+    {
+      "type": "select",
+      "label": "城市",
+      "name": "city",
+      "options": [
+        { "label": "北京", "value": "bj" },
+        { "label": "上海", "value": "sh" }
+      ],
+      "required": true
+    },
+    {
+      "type": "radio",
+      "label": "性别",
+      "name": "gender",
+      "options": [
+        { "label": "男", "value": "male" },
+        { "label": "女", "value": "female" }
+      ],
+      "required": true
+    },
+    {
+      "type": "box",
+      "child_margin": "10px 0px",
+      "children": [
+        {
+          "type": "text",
+          "text": "国庆节去哪旅游"
+        },
+        {
+          "type": "box",
+          "display": "column",
+          "children": [
+            {
+              "type": "text",
+              "text": "去贵州旅游"
+            },
+            {
+              "type": "linear_progress",
+              "total": 100,
+              "value": 50
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "display": "column",
+          "children": [
+            {
+              "type": "text",
+              "text": "去😮川西旅游"
+            },
+            {
+              "type": "linear_progress",
+              "total": 100,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "display": "row",
+      "child_margin":"5px 5px",
+      "children": [
+        {
+          "type": "button",
+          "button_type": "text",
+          "label": "提交表单",
+          "name": "submit_btn",
+          "text": "提交",
+          "action": [
+            {
+              "type": "submit_form"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "label": "弹窗按钮",
+          "name": "dialog_btn",
+          "text": "显示提示弹窗",
+          "action": [
+            {
+              "type": "show_dialog",
+              "target_id": "alert_info"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "button_type": "icon",
+          "label": "add",
+          "name": "dialog_btn",
+          "text": "显示提示弹窗",
+          "action": [
+            {
+              "type": "show_dialog",
+              "target_id": "alert_info"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "alert_dialog",
+      "id": "alert_info",
+      "title": "提示",
+      "content": {
+        "type": "text",
+        "text": "这是一个 Alert Dialog 示例！"
+      },
+      "buttons": [
+        {
+          "label": "确定",
+          "name": "ok",
+          "type": "button",
+          "action": [
+            {
+              "type": "hide_dialog",
+              "target_id": "alert_info"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
